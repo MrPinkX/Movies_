@@ -129,9 +129,9 @@ const db = new sqlite3.Database("farter_2.db");
     try { 
     user_check = jwt.verify(request.cookies.toky, "shhhhh"); 
     user = true;
-  } catch {
-    user = false;
-  }
+    } catch {
+      user = false;
+    }
     
     const { name } = request.params
     query = `SELECT * FROM features WHERE name LIKE "${name}"`;
@@ -200,6 +200,8 @@ var jsonParser = bodyParser.json()
 
 
 app.post('/usey', jsonParser, async (request, response) => {
+
+  console.log("that", request);
 
   const db2 = await open({
     filename: 'farter_2.db',
@@ -384,10 +386,6 @@ app.get(`/m/:name`, async (request, response) => {
   response.render("woz", { movie: movierow[0], lists: movieuserslists, user: user});
 
 
-  // db.all(query, function (err, rows) {
-  //   console.log(JSON.stringify(rows[0]));
-  //   response.render("woz", { movie: rows[0] });
-  // })
 
   console.log(JSON.stringify(zzza));
 
@@ -452,6 +450,41 @@ app.get(`/g/:name`, async (request, response) => {
 })
 
 
+
+
+// Genre page 
+app.get(`/actor/:name`, async (request, response) => {
+  const { name } = request.params
+
+  const db2 = await open({
+    filename: 'farter_2.db',
+    driver: sqlite3.Database
+  }) 
+
+
+  actor_movies = await db2.all(`SELECT * FROM movies WHERE "cast" LIKE '%"id": ${name}%'`);
+
+  actor_name = ""
+  for (let i = 0; i < JSON.parse(actor_movies[0]["cast"]).length; i++) {
+
+    if (JSON.parse(actor_movies[0]["cast"])[i]['id'] === parseInt(name)) {
+      actor_name = JSON.parse(actor_movies[0]["cast"])[i]['name'];
+    }
+  }
+
+  
+  // console.log(actor_movies);
+
+
+  
+
+
+  response.render("actor_page", {actor_movies: actor_movies, actor_name});
+
+})
+
+
+
 // Search uniq 
 app.get(`/s/:name`, async (request, response) => {
   const { name } = request.params
@@ -500,10 +533,6 @@ app.post('/singlemovie', jsonParser, async (request, response) => {
 
     
   }) 
-
-
-
-
 
 app.post('/general_search', jsonParser, async (request, response) => {
   
@@ -663,6 +692,8 @@ app.post(`/general_search_`, jsonParser, async (req, res) => {
   
   features_query = `SELECT * FROM features WHERE name LIKE "%${filtering_data["query"]}%" LIMIT 5;`;
   lists_query = `SELECT * FROM users_lists WHERE list_name LIKE '%${filtering_data["query"]}%'; `
+  actors_query = `SELECT * FROM actors WHERE name LIKE '%${filtering_data["query"]}%'; `
+
 
 
   const db2 = await open({
@@ -670,9 +701,14 @@ app.post(`/general_search_`, jsonParser, async (req, res) => {
     driver: sqlite3.Database
   }) 
 
+  console.log(movies_query);
+
   features_ = await db2.all(features_query);
   movies = await db2.all(movies_query); 
   lists = await db2.all(lists_query);
+  actors = await db2.all(actors_query);
+
+  console.log(actors, "actors")
 
   genres_ = []
   for (i=0; i<genres.length; i++) {
@@ -691,7 +727,7 @@ app.post(`/general_search_`, jsonParser, async (req, res) => {
   history = await db2.all("SELECT * FROM history");
 
 
-  res.send({movies: movies, features: features_, lists: lists, genres_});
+  res.send({movies: movies, features: features_, lists: lists, genres_, actors: actors});
   
 })
 
@@ -747,16 +783,10 @@ app.post(`/add_feature_to_movie_`, jsonParser, async (req, res) => {
   }
 
 
-  
-
-
    db2.exec(`UPDATE movies
-SET suggested_features = '${JSON.stringify(current_suggested)}'
-WHERE my_index = ${movie_id};
-`);
-
-
-  
+      SET suggested_features = '${JSON.stringify(current_suggested)}'
+      WHERE my_index = ${movie_id};
+    `);
 
   res.send({features: features_});
 
@@ -764,6 +794,70 @@ WHERE my_index = ${movie_id};
 })
 
 
+
+app.post(`/add_cond_to_favorites`, jsonParser, async (req, res) => {
+  console.log("adding");
+
+  condition = req.body["cond_id"];
+
+  console.log(condition);
+
+  
+
+   const db2 = await open({
+    filename: 'farter_2.db',
+    driver: sqlite3.Database
+  }) 
+
+  let user;
+  try { 
+  user_check = jwt.verify(req.cookies.toky, "shhhhh"); 
+  console.log(user_check);
+  user = true;
+  } catch {
+    user = false;
+    status_ = "must login";
+  }
+
+  if (user) {
+    
+  db2.exec(`CREATE TABLE IF NOT EXISTS users_fav_conditions (
+    username VARCHAR,
+    conditions VARCHAR
+  );`)
+
+
+  conditions = await db2.all(`SELECT * FROM users_fav_conditions WHERE username LIKE "${user_check['username']}"`);
+  if (conditions.length > 0) {
+    conditions = JSON.parse(conditions[0]["conditions"]);
+    conditions.push(condition);
+    db2.exec(`UPDATE users_fav_conditions
+      SET conditions = '${JSON.stringify(conditions)}'
+      WHERE username = "${user_check['username']}";
+    `);
+
+    console.log(`UPDATE users_fav_conditions
+      SET conditions = "${JSON.stringify(conditions)}"
+      WHERE username = "${user_check['username']}";
+    `);
+  } else {
+    conditions = [];
+    conditions.push(condition);
+
+    console.log(`INSERT INTO users_fav_conditions
+             VALUES ("${user_check["username"]}", '${JSON.stringify(conditions)}');`)
+     db2.exec(`INSERT INTO users_fav_conditions
+             VALUES ("${user_check["username"]}", '${JSON.stringify(conditions)}');`);
+  } 
+
+  status_ = "condition added";
+
+
+  } 
+
+  res.send([status_]);
+ 
+})
 
 
 
@@ -877,9 +971,15 @@ app.get(`/profile`, async (request, response) => {
 
 
     usersmovies = await db2.all(query);
-    sob = JSON.stringify(usersmovies)
+    sob = JSON.stringify(usersmovies);
 
-    response.render("profile", {datat: usersmovies, username: user['username']});
+    favoriteconditions = await db2.all(`SELECT * FROM users_fav_conditions WHERE username LIKE "${user["username"]}"`);
+    favoriteconditions = favoriteconditions[0]["conditions"].replaceAll("[", "(").replaceAll("]", ")");
+    console.log(favoriteconditions);
+    favoriteconditions = await db2.all(`SELECT * FROM history WHERE timestamp in ${favoriteconditions}`)
+    console.log(favoriteconditions);
+
+    response.render("profile", {datat: usersmovies, username: user['username'], favoriteconditions : favoriteconditions});
 
 
 
@@ -890,10 +990,6 @@ app.get(`/profile`, async (request, response) => {
   
 
 })
-
-
-
-
 
 
 
