@@ -4,10 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -31,9 +30,22 @@
     </div>
 
 
-    <h1 id="header">The Moviebase</h1>
+    <div id="logo_search_container">
+         <!-- <h1 id="header">The Moviebase</h1> -->
+        <img id="logo" src="/Images/a4.png" alt="">
+
+        <div id="nob_popup">
+            <p id="nob_popup_title"></p>
+
+            <input type="text" id="min" placeholder="min">
+            <input type="text" id="max" placeholder="max">
+
+        </div>
+
     <!-- <div id="box-container"> -->
     <form id="box">
+
+        <div id="insearchfilters"></div>
         <div id="arrow">^</div>
         <input id="search" type="text" placeholder="search" oninput="search_handler()" onclick="searchfocus()"
             autocomplete="off">
@@ -42,19 +54,30 @@
         <div id="op_cont"></div>
     </form>
 
+    </div>
+   
+
+
     <div id="condition_info">
-        <input id="conditioninfo_search" type="text" placeholder="search">
+        <input id="conditioninfo_search" type="text" placeholder="search" oninput="condition_popsearch()">
         <div id="conditioninfo_line"></div>
         <div id="condi_tags"></div>
+        <div id="autocomplet_box_c"></div>
+
+        <p id="apply" onclick="send_conditions()">Apply</p>
     </div>
 
     <div id="condi_cont">
-        
     </div>
 
 
 
-    <!-- </div> -->
+
+
+    <div id="condition_cont"> 
+
+    </div>
+
     <div id="cont">
         <div id="perc_info"></div>
         <div id="features_cont">
@@ -64,12 +87,36 @@
     </div>
 
 
+
+
 </body>
 
 </html>
 
 
 <style>
+
+
+
+
+
+
+
+    #logo_search_container {
+        width: 100px;
+        position: relative;
+        top: -116px;
+        left: 37%;
+    }
+
+     #logo {
+        width: 329px;
+        /* height: 30px; */
+        position: relative;
+        top: 57px;
+        left: 34%;
+    }
+
     #signup_button {
         position: relative;
         padding: 7px;
@@ -96,7 +143,7 @@
         visibility: hidden;
         top: 203.5px;
         z-index: 3;
-        left: 600.5px;
+        left: 30%;
         border-radius: 5.5px;
         display: flex;
         justify-content: center;
@@ -132,6 +179,7 @@
         border-style: solid;
         border-width: 1px;
         border-color: #232323;
+        padding-left: 12px;
     }
 
     #username {
@@ -171,7 +219,7 @@
         left: 262.5px;
         color: white;
         font-family: roboto;
-    } 
+    }
 
 
     #user_options {
@@ -210,7 +258,7 @@
 
     #header {
         position: absolute;
-        left: 769px;
+        left: 101px;
         font-family: roboto;
         color: white;
         width: 295px;
@@ -228,12 +276,14 @@
 
     #box {
         position: absolute;
-        left: 664px;
+        left: -33%;
         width: 482px;
         top: 329px;
         box-sizing: border-box;
         border-radius: 4.5px;
         z-index: 2;
+        /* opacity: 89%; */
+        backdrop-filter: blur(31.9px);
     }
 
     #search {
@@ -345,7 +395,7 @@
         /* border-radius: 29.5px; */
     }
 
-    #filter_tag {
+    .filter_tag {
         color: white;
         font-family: roboto;
         background-color: #232323;
@@ -399,21 +449,26 @@
         text-decoration: none;
         display: flex;
         flex-wrap: wrap;
-        margin-top: 13.5px;
+        /* margin-top: 13.5px; */
+        padding: 6px;
+        width: 449px;
+        height: 56px;
+        border-radius: 6px;
     }
 
     .option_n {
         position: relative;
         left: 11.5px;
         margin: 0px;
-        top: 1px;
+        top: 17px;
+        height: fit-content;
     }
 
 
     .s_thumbnail {
         position: relative;
         width: 57px;
-        top: -9px;
+        top: 12px;
         border-radius: 7.5px;
     }
 
@@ -477,11 +532,12 @@
         flex-wrap: wrap;
         z-index: 0;
         position: relative;
-        top: 405.5px;
+        top: -104.5px;
         width: 90vw;
         /* bottom: 184px; */
         left: 97px;
     }
+
 
     .feature {
         position: relative;
@@ -1044,7 +1100,7 @@
         font-size: 12px;
         width: fit-content;
         height: 17px;
-        top: -4px;
+        top: 12px;
         color: #7d8d9b;
     }
 
@@ -1074,7 +1130,7 @@
         font-size: 12px;
         width: fit-content;
         height: 17px;
-        top: -4px;
+        top: 11px;
         color: #805f5f;
     }
 
@@ -1217,26 +1273,27 @@
     }
 
     .s_vots {
-        /* position: relative; */
+        position: relative;
         text-decoration: none;
         color: #111;
         font-size: 11px;
         font-family: roboto;
         margin: 0px;
-        left: 10px;
-        top: 7.5%;
+        left: 3px;
+        top: 18px;
         background-color: #469b6f;
         height: fit-content;
         padding: 3px;
         border-radius: 3px;
         width: fit-content;
+        /*! top: 30px; */
     }
 
     .s_mcount {
         font-family: roboto;
         color: #111;
         /* position: relative; */
-        bottom: 2px;
+        bottom: -15px;
         /* left: 214px; */
         font-size: 11.5px;
         background-color: white;
@@ -1245,6 +1302,7 @@
         margin-left: 3.5px;
         margin: 0px;
         height: fit-content;
+        position: relative;
     }
 
     .vots_cont {
@@ -1253,6 +1311,7 @@
         left: 378.5px;
         width: 58.5px;
         display: flex;
+        /*! top: 99px; */
     }
 
 
@@ -1293,7 +1352,7 @@
 
 
 
-     #lists_header {
+    #lists_header {
         position: relative;
         left: 20px;
         color: #fff9ee;
@@ -1350,21 +1409,21 @@
         padding: 3px;
         font-size: 11px;
         border-radius: 3px;
-    } 
+    }
 
     #condi_cont {
         position: relative;
-        top: 365px;
+        top: -22px;
         width: fit-content;
         left: 182px;
     }
 
 
-    .condition {
+    .condition_item {
         color: #999;
         font-family: roboto;
         background-color: #171717;
-        height: fit-content;
+        height: 249px;
         width: fit-content;
         padding: 10px;
         border-radius: 5px;
@@ -1376,6 +1435,7 @@
         /* border-style: ; */
         border-color: #333;
         margin: 0px;
+        margin-left: 10px;
     }
 
 
@@ -1395,7 +1455,7 @@
         border-width: 1px;
         /* border-style: ; */
         border-color: #333;
-    } 
+    }
 
 
     #condition_info {
@@ -1434,21 +1494,153 @@
         height: 0.5px;
         top: 17px;
         left: 8px;
-    } 
+    }
 
 
     .innerconditag {
         position: relative;
         left: 15px;
-        top: 12px;
+        top: 29px;
         color: black;
         background-color: white;
         width: fit-content;
         padding: 3px;
         border-radius: 3px;
+        margin: 0;
+        margin-right: 5px;
+    }
+
+    #autocomplet_box_c {
+        background-color: black;
+        position: relative;
+        top: -199px;
+        border-radius: 3px;
     }
 
 
+    #condi_tags {
+        display: flex;
+        position: relative;
+    }
+
+    #apply {
+        position: absolute;
+        top: 72px;
+        left: 372px;
+    } 
+
+    .circleset {
+        background-color: rgb(40, 40, 40);
+        width: 200px;
+        height: 200px;
+        border-radius: 100%;
+    }
+
+    .f_asso {
+        background-color: rgb(18, 18, 18);
+        width: 10px;
+        height: 10px;
+        border-radius: 100%;
+        padding: 20px;
+    }
+
+    .setcontainer {
+        display: flex;
+        flex-wrap: wrap;
+    } 
+
+
+    #nob_popup {
+        position: relative;
+        background-color: #101010;
+        width: 177px;
+        height: 100px;
+        z-index: 6;
+        visibility: hidden;
+        border-radius: 8px;
+    }
+
+
+    #nob_popup_title {
+        color: white;
+        font-family: roboto;
+        position: relative;
+        top: 8px;
+        left: 30px;
+    }
+
+    #min {
+        background-color: #191919;
+        border: none;
+        border-radius: 3px;
+        color: white;
+        width: 53px;
+        height: 30px;
+        outline: none;
+        position: relative;
+        left: 30px;
+        top: 3px;
+    }
+
+    #max {
+        background-color: #191919;
+        border: none;
+        border-radius: 3px;
+        color: white;
+        width: 53px;
+        height: 30px;
+        outline: none;
+        position: relative;
+        left: 30px;
+        top: 3px;
+    } 
+
+    .insearch_filter {
+        background-color: rgb(42, 42, 42);
+        width: fit-content;
+        height: fit-content;
+        color: rgb(162, 162, 162);
+        border-radius: 5px;
+        position: relative;
+        top: -21px;
+        text-align: center;
+        padding: 9px;
+        font-family: roboto;
+        margin-right: 3px;
+    } 
+
+   .condition_item_attribute {
+        background-color: rgb(42, 42, 42);
+        width: fit-content;
+        height: fit-content;
+        color: rgb(162, 162, 162);
+        border-radius: 5px;
+        position: relative;
+        top: -21px;
+        text-align: center;
+        padding: 9px;
+        font-family: roboto;
+        margin: 0px;
+        margin-top: 7px;
+    }
+
+    .condition_item_attributes {
+        position: relative;
+        top: 45px;
+    }
+
+    #condition_cont {
+        display: flex;
+        position: relative;
+        left: 157px;
+        top: -121px;
+        width: fit-content;
+    }
+    
+
+
+
+    
 </style>
 
 <script>
@@ -1533,7 +1725,7 @@
     let circloc2 = 0;
     let nobyname;
 
-    nobvalues = { "release_year": { "max value": 2025, "min value": 1950 }, "vote_average": { "max value": 10, "min value": 0 }, "imdb_votes": { "max value": 2000000, "min value": 0 } };
+    nobvalues = { "release_year": { "max value": 2025, "min value": 1950 }, "imdb_avg_vote": { "max value": 10, "min value": 0 }, "imdb_votes": { "max value": 2000000, "min value": 0 } };
     function nob_motion(nobname) {
         circle = document.getElementById(`circle ${nobname}`);
         circle2 = document.getElementById(`circle2 ${nobname}`);
@@ -1715,7 +1907,7 @@
         }
 
     }
-    
+
     inp = document.getElementById("search");
     arrow_ = document.getElementById("arrow");
     function searchfocus() {
@@ -1733,7 +1925,20 @@
 
 
     line = document.getElementById('line');
+
     tags_tofilter = []
+    search_data = {}
+
+
+    function search_data_init() {
+        search_data['query'] = "";
+        search_data["genres"] = []
+        search_data["features"] = []
+        search_data['filter'] = []
+    }
+
+    search_data_init()
+    
     arrow_.onclick = async function () {
         searchfocus()
         clicklst = []
@@ -1745,7 +1950,7 @@
             up_cont.style.top = "";
             inp.style.borderBottom = "0.1px solid #292929";
             line.style.visibility = "hidden";
-            
+
             // line.style.top = "-31px";
 
             arrow_.style.left = "432px";
@@ -1771,31 +1976,37 @@
             tag_filter.id = "tag_filter";
             tag_filter.contentEditable = "false";
             console.log(cont.children, "tag_filer Append_-1");
-            
+
             // const features__ = await calldb();
             // const features_ = features__[0];
-            console.log(features_, "fatur");
             for (i = 0; i < 15; i++) {
-                console.log("tag_filer Append_0");
                 keyword = document.createElement('p');
                 keyword.innerHTML = features_[i]['name'];
                 keyword.setAttribute("class", "tagfil");
                 keyword.id = `tag ${features_[i]['name']}`;
 
+                
+
                 keyword.onclick = function (ty) {
                     keyword_ = document.getElementById(`tag ${ty['originalTarget']['innerHTML']}`)
-                    tag_tofilter = {"tag_type": "f", "content": ty['originalTarget']['innerHTML']}
+                    tag_tofilter = { "tag_type": "f", "content": ty['originalTarget']['innerHTML'] }
                     if (tags_tofilter.some(item => item["content"] === tag_tofilter['content'])) {
-                        console.log("includes");
                         tags_tofilter.splice(tags_tofilter.indexOf(tag_tofilter), 1)
                         keyword_.style.backgroundColor = "#1e1e1e";
                         keyword_.style.color = "white";
+                        insearchtagscont = document.getElementById("insearchfilters"); 
+                        for (i=0; i<insearchtagscont.children.length; i++) {
+                            if (insearchtagscont.children[i].innerHTML==ty['originalTarget']['innerHTML']) {
+                                insearchtagscont.removeChild(insearchtagscont.children[i]);
+                            }
+                        }
                     } else {
-                        console.log("not includes");
                         keyword_.style.backgroundColor = "white";
                         keyword_.style.color = "#1e1e1e";
                         tags_tofilter.push(tag_tofilter);
                         console.log(tags_tofilter.indexOf(tag_tofilter));
+                        add_filter_tosearchbox(ty['originalTarget']['innerHTML']);
+                        
 
                     }
 
@@ -1832,15 +2043,25 @@
 
     inp = document.getElementById("search");
 
-    resy_ = <%-JSON.stringify(query_movies)%>
-    
+
+    function add_filter_tosearchbox(filter_name) {
+        insearchtagscont = document.getElementById("insearchfilters");
+
+        // if ((insearchtagscont.children.length < 1) || (open_fornew)) {
+                    filter_tag = document.createElement('p');
+                    filter_tag.id = `filter_tag ${filter_name}`;
+                    filter_tag.setAttribute("class", "filter_tag")
+                    filter_tag.innerHTML = filter_name; 
+                    insearchtagscont.appendChild(filter_tag);
+        // }
+    }
 
 
     async function search_handler() {
         box = document.getElementById("box");
         inp = document.getElementById("search");
         op_cont = document.getElementById("op_cont");
-        op_cont.innerHTML = ''; 
+        op_cont.innerHTML = '';
         await search_();
     }
 
@@ -1851,7 +2072,10 @@
     suggestion_lst = [];
     let quer1;
     let quer2;
+
     async function search_() {
+        console.log("Enter:", enter);
+
         box = document.getElementById("box");
         inp = document.getElementById("search");
         op_cont = document.getElementById("op_cont");
@@ -1862,164 +2086,414 @@
         fil.style.visibility = "hidden";
 
 
+        insearchfilters = Object.keys(search_data);
+        console.log(insearchfilters);
+
+
         if (inp.value.length > 0) {
-            
-            quer1 = `SELECT * FROM features WHERE name LIKE "%${inp.value}%" LIMIT 5;`;
-            // Search for features
-
-            quer2 = `SELECT * FROM movies WHERE name LIKE "%${inp.value}%"`;
-            // Search for movies
-
-            console.log('mlm', inp.value);
-
-
-            
-            if (tags_tofilter.length > 0) {
-                for (i = 0; i < tags_tofilter.length; i++) {
-                    if (tags_tofilter[0]["tag_type"] == 'g') {
-                        snipet = ` AND Genre LIKE '%"${tags_tofilter[0]["content"]}"%'`;
-                    } else {
-                        console.log(tags_tofilter, "to_filter");
-                        snipet = ` AND keywords LIKE '%"${tags_tofilter[0]["content"]}"%'`;
-                    }
-                    quer2 += snipet;
-                }
+        search_data["query"] = inp.value;
+        search_data["features"] =[]
+        search_data["filter"] = []
+        search_data["genres"] = []
+        
+        for (i=0; i<insearchtagscont.children.length; i++) {
+            tag = insearchtagscont.children[i].innerHTML.split(": ")
+            if (tag[0]=="feature") {
+                search_data["features"].push(tag[1]);
             }
+            if (tag[0]=="genre") {
+                search_data["genres"].push(tag[1]);
+            }
+            if (tag[0]=="filter") {
+                search_data["filter"].push(tag[1]);
+            }
+        }
 
-            
+            search_data['query'] = inp.value;
+            console.log(search_data);
+           
+
             nobkeys = Object.keys(nobvalues);
             for (i = 0; i < nobkeys.length; i++) {
-                snipet = ` AND ${nobkeys[i]} BETWEEN ${nobvalues[nobkeys[i]]["min value"]} AND ${nobvalues[nobkeys[i]]["max value"]}`;
-                quer2 += snipet;
-                if (i == nobkeys.length - 1) {
-                    quer2 += ` ORDER BY imdb_votes DESC LIMIT 5`;
-                }
+                min_max = {}
+                min_max["min"] = nobvalues[nobkeys[i]]["min value"]
+                min_max["max"] = nobvalues[nobkeys[i]]["max value"]
+                search_data[nobkeys[i]] = min_max
             }
 
-            queries = [quer1, quer2, inp.value];
-            results_ = await calldb(queries, true, request_id);
+
+            const timestamp = Date.now(); 
+
+
+            response = await fetch('/general_search_', {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ search_data_: search_data, timestamp_:timestamp })
+            });
+            results__ = await response.json();
+
             op_cont.innerHTML = '';
             suggestion_lst = []
 
 
 
             coun = 0;
-            if ((results_[0].length > 0) || (results_[1].length > 0)) {
-                inp.style.borderBottom = "none";
-
-                if (results_[2].length>0) {
-                    // If matching genres, loop through genres
-                    for (x = 0; x < results_[2].length; x++) {
-                        coun = coun + 1
-                        option_item = document.createElement("a");
-                        option_item.setAttribute("class", "option");
-                        s_type = document.createElement("p");
-                        s_type.innerHTML = "Genre";
-                        s_type.setAttribute("class", "s_type_g");
-                        n = document.createElement('p');
-                        n.setAttribute("class", "option_n");
-                        n.innerHTML = results_[2][x];
-                        option_item.appendChild(n);
-                        option_item.appendChild(s_type);
-                        option_item.href = `/g/${results_[2][x]}`;
-
-                        op_cont.appendChild(option_item);
-
-                    }
-
-                }
-                
-                for (let iz = 0; iz < 2; iz++) {
-                coun = coun + 1
-                for (let x = 0; x < results_[iz].length; x++) {
-                    option_item = document.createElement("a");
-                    option_item.setAttribute("class", "option");
-                    s_type = document.createElement("p");
-
-                    vots = document.createElement('p');
-                    if (iz == 0) { // Create feature option
-                        thumb = await get_thumbnail(JSON.parse(results_[iz][x]['movies'])[1]);
-                        inpper = inp.value;
-                        option_item.href = `/f/${results_[iz][x]['name']}`;
-                        s_type.innerHTML = "Feature";
-                        s_type.setAttribute("class", "s_type_f");
-                        vots.innerHTML = results_[iz][x]['movie_count'];
-                        vots.setAttribute("class", "s_mcount");
-                    } else { // Create movie option
-                        thumb = await get_thumbnail(results_[iz][x]['id']);
-                        inpper = inp.value;
-                        option_item.href = `/m/${results_[iz][x]['my_index']}`;
-                        s_type.innerHTML = "Movie";
-                        s_type.setAttribute("class", "s_type_m");
-                        vots.innerHTML = results_[iz][x]['imdb_votes'];
-                        vots.setAttribute("class", "s_vots");
-                    }
 
 
-                    n = document.createElement('p');
-                    n.setAttribute("class", "option_n");
-                    n.innerHTML = results_[iz][x]['name'];
-                    t = document.createElement('div');
-                    t.innerHTML = `<img class="s_thumbnail", src=${thumb}>`
+            async function create_autocompleteoption(type, content) {
+                option_item = document.createElement("a");
+                option_item.setAttribute("class", "option");
+                s_type = document.createElement("p");
+                vots = document.createElement('p');
+                thumb = '';
+                if (type=='feature') {
+                    thumb = await get_thumbnail(JSON.parse(content['movies'])[1]);
+                    inpper = inp.value;
+                    option_item.href = `/f/${content['name']}`;
+                    s_type.innerHTML = "Feature";
+                    s_type.setAttribute("class", "s_type_f");
+                    vots.innerHTML = content['movie_count'];
+                    vots.setAttribute("class", "s_mcount");
+                    name = content['name'];
+
+                }  
+                if (type=="movie") { // Create movie option
+                            thumb = await get_thumbnail(content['id']);
+                            inpper = inp.value;
+                            option_item.href = `/m/${content['my_index']}`;
+                            s_type.innerHTML = "Movie";
+                            s_type.setAttribute("class", "s_type_m");
+                            vots.innerHTML = content['imdb_votes'];
+                            vots.setAttribute("class", "s_vots");
+                            name = content['name'];
+
+                        }
 
 
-                    
-                    vots_cont = document.createElement("div");
-                    vots_cont.setAttribute("class", "vots_cont");
-
-                    option_item.appendChild(t);
-                    option_item.appendChild(n);
-                    option_item.appendChild(s_type);
-                    vots_cont.appendChild(vots)
-                    option_item.appendChild(vots_cont)
-
-                    if (suggestion_lst.includes(option_item.href) == false) {
-                        op_cont.appendChild(option_item);
-                        suggestion_lst.push(option_item.href);
-                    }
-                    
-                }
-                }
+                if (type=="insearch_filter") { // Create insearch_filter option
+                            inpper = inp.value;
+                            s_type.innerHTML = "filter";
+                            s_type.setAttribute("class", "s_type_filter");
+                            name = content;
+                            option_item.href = `/${name}`;
+                        }
 
                 
                 
-            } else {
-                op_cont.innerHTML = "Sorry. No matching enteries"
+
+                
+                n = document.createElement('p');
+                n.setAttribute("class", "option_n");
+                n.innerHTML = name;
+                t = document.createElement('div');
+                t.innerHTML = `<img class="s_thumbnail", src=${thumb}>`
+
+                vots_cont = document.createElement("div");
+                vots_cont.setAttribute("class", "vots_cont");
+
+                option_item.appendChild(t);
+                option_item.appendChild(n);
+                option_item.appendChild(s_type);
+                vots_cont.appendChild(vots)
+                option_item.appendChild(vots_cont);
+
+                if (type=="genre") { // Create genre option
+                            coun = coun + 1
+                            option_item = document.createElement("a");
+                            option_item.setAttribute("class", "option");
+                            s_type = document.createElement("p");
+                            s_type.innerHTML = "Genre";
+                            s_type.setAttribute("class", "s_type_g");
+                            n = document.createElement('p');
+                            n.setAttribute("class", "option_n");
+                            n.innerHTML = content;
+                            option_item.appendChild(n);
+                            option_item.appendChild(s_type);
+                            option_item.href = `/g/${content}`;
+                        }
+
+                if (type=="actor") { // Create actor option
+                            coun = coun + 1
+                            option_item = document.createElement("a");
+                            thumb = `/actor/${content['profile_path']}`;
+                            t.innerHTML = `<img class="s_thumbnail", src=${thumb}>`
+                            option_item.appendChild(t);
+                            option_item.setAttribute("class", "option");
+                            s_type = document.createElement("p");
+                            s_type.innerHTML = "Actor";
+                            s_type.setAttribute("class", "s_type_g");
+                            n = document.createElement('p');
+                            n.setAttribute("class", "option_n");
+                            n.innerHTML = content['name'];
+                            option_item.appendChild(n);
+                            option_item.appendChild(s_type);
+                            option_item.href = `/actor/${content['id']}`;
+                            
+
+
+                        }
+
+                return option_item;
             }
 
 
-            line.style.visibility = 'visible';
-            box.style.height = 'fit-content';
-            // box.style.paddingBottom = '2px';
-            box.style.backgroundColor = "#202020";
-        } else {
-            box.style.height = '0px';
-            op_cont.innerHTML = '';
-            line.style.visibility = 'hidden';
 
+
+
+                if ((results__['movies'].length > 0) || (results__["features"].length > 0) || (results__["actors"].length > 0)) {
+                    inp.style.borderBottom = "none";
+                    // Add manual filtering options 
+                    for (let x = 0; x < insearchfilters.length; x++) { 
+                        if (insearchfilters[x].includes(inp.value)) {
+                            option = await create_autocompleteoption("insearch_filter", insearchfilters[x]);
+                            if (suggestion_lst.includes(option.href) == false) {
+                                    op_cont.appendChild(option);
+                                    suggestion_lst.push(option.href);
+                            }
+                        }
+                        
+                    } 
+
+
+                    
+
+                    if (search_data["filter"].length > 0) {
+                        if (search_data["filter"] == "features") {
+                            // Add feature options
+                            for (let x = 0; x < results__["features"].length; x++) { 
+                                option = await create_autocompleteoption("feature", results__["features"][x]);
+                                if (suggestion_lst.includes(option.href) == false) {
+                                            op_cont.appendChild(option);
+                                            suggestion_lst.push(option.href);
+                                        }["genre", "feature"]
+                            } 
+                        } else if (search_data["filter"] == "genres") {
+                            if (results__["genres_"].length > 0) {
+                                // If matching genres, loop through genres, append to autocomplete box
+                                for (let x = 0; x < results__["genres_"].length; x++) { 
+                                    option = await create_autocompleteoption("genre", results__["genres_"][x]);
+                                    if (suggestion_lst.includes(option.href) == false) {
+                                                op_cont.appendChild(option);
+                                                suggestion_lst.push(option.href);
+                                            }["genre", "feature"]
+                                } 
+
+                            }
+                        }
+                        
+                    }
+
+                    else {
+                        // Add movie options
+                        for (let x = 0; x < results__["movies"].length; x++) { 
+                            option = await create_autocompleteoption("movie", results__["movies"][x])
+                            if (suggestion_lst.includes(option.href) == false) {
+                                        op_cont.appendChild(option);
+                                        suggestion_lst.push(option.href);
+                                    }
+                        } 
+
+                        // Add feature options
+                        for (let x = 0; x < results__["features"].length; x++) { 
+                            option = await create_autocompleteoption("feature", results__["features"][x]);
+                            if (suggestion_lst.includes(option.href) == false) {
+                                        op_cont.appendChild(option);
+                                        suggestion_lst.push(option.href);
+                                    }["genre", "feature"]
+                        } 
+
+                        // Add genre options
+                        for (let x = 0; x < results__["genres_"].length; x++) { 
+                            option = await create_autocompleteoption("genre", results__["genres_"][x]);
+                            if (suggestion_lst.includes(option.href) == false) {
+                                        op_cont.appendChild(option);
+                                        suggestion_lst.push(option.href);
+                                    }["genre", "feature"]
+                        } 
+
+                        // Add actor options
+                        for (let x = 0; x < results__["actors"].length; x++) { 
+                            option = await create_autocompleteoption("actor", results__["actors"][x]);
+                            if (suggestion_lst.includes(option.href) == false) {
+                                        op_cont.appendChild(option);
+                                        suggestion_lst.push(option.href);
+                                    }["genre", "feature"]
+                        } 
+                    }
+
+
+                    
+
+                } else {
+                    op_cont.innerHTML = "Sorry. No matching enteries"
+                }
+
+                                                            
+                line.style.visibility = 'visible';
+                box.style.height = 'fit-content';
+                // box.style.paddingBottom = '2px';
+                box.style.backgroundColor = "rgba(34, 33, 33, 0.83)";
+            } 
+            
+            
+            
+            
+         else {
+                box.style.height = '0px';
+                op_cont.innerHTML = '';
+                line.style.visibility = 'hidden';
+            }
         }
+
+
+    
+
+    async function parse_searchresults(results_) {
+        cont.innerHTML = '';
+        for (xn = 0; xn < results_['movies'].length; xn++) {
+            movie = await createmovie(results_['movies'][xn], movie_items_co);
+
+            cont.appendChild(movie);
+            movie_items_co = movie_items_co + 1
+        }
+
     }
 
 
-
-
-
     mark = -1;
-    form = document.getElementById("box");
-    insearchtagscont = document.createElement('div');
-    insearchtagscont.id = "insearchfilters";
-    form.appendChild(insearchtagscont);
+    
 
-    /// Show movie results after pressing enter
+
     let query_forpage = '';
     let enter = false;
     let movie_items_co = 0;
     let filtered_query;
-    let open_fornew = false;
+    let open_fornew = true;
 
-    let condi_lst = []; 
+    let condi_lst = [];
+    let selected_condi;
+
+    insearch_filter__ = false;
+    filter_filter__ = false;
+    function add_insearch_filter(auoption) {
+        insearch_filter__ = true;
+        type = "";
+        if (auoption.href.includes("/f/")) {
+            type = "feature";
+        } 
+        else if (auoption.href.includes("/g/")) {
+            type = "genre";
+        } 
+        else if (auoption.href.includes("/m/")==false) {
+            // Numerical nobs 
+            type = "filter";
+
+            filter_filter__ = true;
+
+
+
+            num_values = Object.keys(nobvalues);
+
+            filter_ = auoption.children[1].innerHTML;
+            console.log(filter_, nobvalues, "aadAA");
+
+            if (num_values.includes(filter_)) {
+                filter_filter__ = false;
+                nob_popup = document.getElementById("nob_popup"); 
+                nob_popup.style.visibility = 'visible';
+                nob_popup.children[0].innerHTML = filter_;
+
+                nob_popup.children[1].value = nobvalues[filter_]["min value"];
+                nob_popup.children[2].value = nobvalues[filter_]["max value"];
+
+                nob_popup.children[1].oninput = function() {
+                    nobvalues[filter_]["min value"] = nob_popup.children[1].value;
+                    mins = document.getElementById("min")
+                    console.log(nobvalues)
+                }
+
+                nob_popup.children[1].addEventListener("keydown", function(e) {
+                    
+
+
+                    if (e.key == "Enter") {
+                        nobvalues[filter_]["min value"] = nob_popup.children[1].value;
+                        nobvalues[filter_]["max value"] = nob_popup.children[2].value;
+                        nob_popup.style.visibility = 'hidden';
+                        insearch_filter.innerHTML = `${nobvalues[filter_]["min value"]} < ${filter_} > ${nobvalues[filter_]["max value"]}`;
+                        search.style.paddingLeft = `${(parseInt(window.getComputedStyle(insearchtagscont).width.slice(0, window.getComputedStyle(insearchtagscont).width.length - 2))) + 35}px`;
+                    }
+                })
+
+                nob_popup.children[2].oninput = function() {
+                    nobvalues[filter_]["max value"] = nob_popup.children[2].value;
+                    mins = document.getElementById("min")
+                    console.log(nobvalues)
+                }
+
+                nob_popup.children[2].addEventListener("keydown", function(ee) {
+                    
+
+
+                    if (ee.key == "Enter") {
+                        nobvalues[filter_]["min value"] = nob_popup.children[1].value;
+                        nobvalues[filter_]["max value"] = nob_popup.children[2].value;
+                        nob_popup.style.visibility = 'hidden';
+                        insearch_filter.innerHTML = `${nobvalues[filter_]["min value"]} < ${filter_} > ${nobvalues[filter_]["max value"]}`;
+                        search.style.paddingLeft = `${(parseInt(window.getComputedStyle(insearchtagscont).width.slice(0, window.getComputedStyle(insearchtagscont).width.length - 2))) + 35}px`
+
+                    }
+
+
+                })
+            } 
+            
+
+        } else {
+                nob_popup.style.visibility = 'hidden';
+            }
+
+
+
+        if (type) {
+            insearch_filter = document.createElement("p"); 
+            insearch_filter.setAttribute("class", "insearch_filter");
+            
+            insearch_filter.innerHTML = `${type}: ${auoption.children[1].innerHTML}`;
+
+            if (type=="genre") {
+                    insearch_filter.innerHTML = `${type}: ${auoption.children[0].innerHTML}`;
+                }
+
+            if ((insearchtagscont.children.length<1) | (open_fornew)) {
+                insearchtagscont.appendChild(insearch_filter);
+                open_fornew = false;
+                
+                
+            } else {
+                insearchtagscont.removeChild(insearchtagscont.children[insearchtagscont.children.length-1]);
+                insearchtagscont.appendChild(insearch_filter);
+
+            }
+
+            search.style.paddingLeft = `${(parseInt(window.getComputedStyle(insearchtagscont).width.slice(0, window.getComputedStyle(insearchtagscont).width.length - 2))) + 35}px`
+
+              
+        } else if (open_fornew==false) {
+            insearchtagscont.removeChild(insearchtagscont.children[insearchtagscont.children.length-1]);
+        }
+
+    }
+
+
+
+   
 
     inp.addEventListener("keydown", async function (event) {
+
+        insearchtagscont = document.getElementById("insearchfilters");
 
         // Select option from autocomplete using arrow keys 
         if (event.key == "ArrowDown") {
@@ -2029,202 +2503,228 @@
             }
             op_cont.children[mark].style.backgroundColor = "#232323";
 
-            if ((op_cont.children[mark].href.split('/')[3] == 'f') | (op_cont.children[mark].href.split('/')[3] == 'g')) {
-                search = document.getElementById("search");
-                current_padding = window.getComputedStyle(search).paddingLeft.slice(0, window.getComputedStyle(search).paddingLeft.length - 2);
-                tagtoadd = op_cont.children[mark].querySelector(".option_n");
+            current_selected = op_cont.children[mark];
 
 
-                if (op_cont.children[mark].href.split('/')[3] == 'f') {
-                    tag_type = 'f: ';
-                } else {
-                    tag_type = 'g: ';
-                } 
-
-                console.log(open_fornew);
-
-                if ((insearchtagscont.children.length < 1) || (open_fornew)) {
-                    filter_tag = document.createElement('p');
-                    filter_tag.id = `filter_tag`;
-                    filter_tag.innerHTML = tag_type + tagtoadd.innerHTML;
-                    insearchtagscont.appendChild(filter_tag);
-                    tags_tofilter.push({ "tag_type": tag_type[0], "content": tagtoadd.innerHTML });
-                    open_fornew = false;
-                } else {
-                    filter_tag = insearchtagscont.children[insearchtagscont.children.length-1];
-                    filter_tag.innerHTML = tag_type + tagtoadd.innerHTML;
-                    tags_tofilter[tags_tofilter.length-1] = { "tag_type": tag_type[0], "content": tagtoadd.innerHTML };
-                } 
+            add_insearch_filter(current_selected); 
+            console.log(insearch_filter__);
 
 
-                search.style.paddingLeft = `${(parseInt(window.getComputedStyle(insearchtagscont).width.slice(0, window.getComputedStyle(insearchtagscont).width.length - 2))) + 35}px`
-            }
-
+            
         }
+
+        
 
 
 
         if (event.key == "ArrowUp") {
             console.log("Arrow!!!!!")
             mark = mark - 1;
-            // if (mark > op_cont.children.length) {
+
             op_cont.children[mark + 1].style.backgroundColor = "";
-            // }
             op_cont.children[mark].style.backgroundColor = "#232323";
 
             tagtoadd = op_cont.children[mark].querySelector(".option_n");
-            if ((op_cont.children[mark].href.split('/')[3] == 'f') | (op_cont.children[mark].href.split('/')[3] == 'g')) {
 
-                if (op_cont.children[mark].href.split('/')[3] == 'f') {
-                    tag_type = 'f: ';
-                } else {
-                    tag_type = 'g: ';
-                }
+            current_selected = op_cont.children[mark] 
+            
+            add_insearch_filter(current_selected)
 
-                if ((insearchtagscont.children.length < 1) || (open_fornew)) {
-                    filter_tag = document.createElement('p');
-                    filter_tag.id = `filter_tag`;
-                    filter_tag.innerHTML = tag_type + tagtoadd.innerHTML;
-                    insearchtagscont.appendChild(filter_tag);
-                    tags_tofilter.push({ "tag_type": tag_type[0], "content": tagtoadd.innerHTML });
-                    open_fornew = false;
-                } else {
-                    filter_tag = insearchtagscont.children[insearchtagscont.children.length-1];
-                    filter_tag.innerHTML = tag_type + tagtoadd.innerHTML;
-                    tags_tofilter[tags_tofilter.length-1] = { "tag_type": tag_type[0], "content": tagtoadd.innerHTML };
-                }
+      
+            
 
-                search.style.paddingLeft = `${(parseInt(window.getComputedStyle(filter_tag).width.slice(0, window.getComputedStyle(filter_tag).width.length - 2))) + 35}px`
-                console.log(tags_tofilter);
-            }
         }
 
-        if (event.key == "ArrowRight") { 
+
+        if (event.key == "ArrowRight") {
             open_fornew = true;
         }
 
 
 
 
-        if (event.key === "Enter") {
-            enter = true;
+        search_data["query"] = inp.value;
+        search_data["features"] =[]
+        search_data["filter"] = []
+        search_data["genres"] = []
+        
+        for (i=0; i<insearchtagscont.children.length; i++) {
+            tag = insearchtagscont.children[i].innerHTML.split(": ")
+            if (tag[0]=="feature") {
+                search_data["features"].push(tag[1]);
+            }
+            if (tag[0]=="genre") {
+                search_data["genres"].push(tag[1]);
+            }
+            if (tag[0]=="filter") {
+                search_data["filter"].push(tag[1]);
+            }
+        }
+
+        /// Show actual search results after pressing enter
+        if ((event.key === "Enter")) {
             event.preventDefault();
-            cont.innerHTML = '';
+            if ((insearch_filter__==false)) {
+                enter = true;
+                cont.innerHTML = '';
+                condi_lst = [];
 
-            
-
-            quer1 = `SELECT * FROM features WHERE name LIKE "%${inp.value}%" LIMIT 5;`;
-            // Search for features
-
-            quer2 = `SELECT * FROM movies WHERE name LIKE "%${inp.value}%"`;
-            // Search for movies
+                nob_popup = document.getElementById("nob_popup");
+                nob_popup.style.visibility = "hidden";
 
 
 
-            console.log(tags_tofilter);
-            if (tags_tofilter.length > 0) {
-                for (i = 0; i < tags_tofilter.length; i++) {
-                    if (tags_tofilter[i]["tag_type"] == 'g') {
-                        snipet = ` AND Genre LIKE '%"${tags_tofilter[i]["content"]}"%'`;
-                    } else {
-                        snipet = ` AND keywords LIKE '%"${tags_tofilter[i]["content"]}"%'`;
-                    }
-                    quer2 += snipet;
+                nobkeys = Object.keys(nobvalues);
+                for (i = 0; i < nobkeys.length; i++) {
+                    min_max = {}
+                    min_max["min"] = nobvalues[nobkeys[i]]["min value"]
+                    min_max["max"] = nobvalues[nobkeys[i]]["max value"]
+                    search_data[nobkeys[i]] = min_max
                 }
-            }
 
-            
-
-            // Add nob, aka slider values to the query
-            nobkeys = Object.keys(nobvalues);
-            for (i = 0; i < nobkeys.length; i++) {
-                snipet = ` AND ${nobkeys[i]} BETWEEN ${nobvalues[nobkeys[i]]["min value"]} AND ${nobvalues[nobkeys[i]]["max value"]}`;
-                quer2 += snipet;
-                if (i == nobkeys.length - 1) {
-                    quer2 += ` ORDER BY imdb_votes DESC LIMIT 5`;
-                }
-            }
-
-            console.log('mlm', quer2);
-
-            let condition = document.createElement('p');
-            condition.innerHTML = "condition 1";
-            condition.setAttribute("class", "condition");
-            condition.id = 0
-            if (condi_lst.length>0) {
-                condition.id = condi_lst.length-1
-            } 
-            
-            
-            condi_cont = document.getElementById('condi_cont');
-            add_condi = document.createElement('div');
-            add_condi.innerHTML = "+";
-            add_condi.id = "add_condition";
-            condi_cont.appendChild(add_condi);
-            condi_cont.appendChild(condition);
-            condi_lst[0] = quer2;
-
-            condition.onclick = function(e) {
-                condi_popup = document.getElementById('condition_info');
-                // condi_popup.innerHTML = condi_lst[parseInt(condition.id)];
-                console.log(condi_lst[parseInt(condition.id)]);
-                condi_popup.style.visibility = `visible`;
-                condi_popup.style.top = `${e.clientY}px`;
-                condi_popup.style.left = `${e.clientX}px`;
-
-                
-            }
-
-
-
-            queries = [quer1, quer2, inp.value];
-            response = await fetch('/general_search', {
-            method: "POST",
-            headers: {
+                response = await fetch('/general_search_', {
+                    method: "POST",
+                    headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({ queries: queries })
+                    body: JSON.stringify({ search_data_: search_data })
                 });
-            results_ = await response.json();
+                results__ = await response.json();
 
+                parse_searchresults(results__);
+            } else {
+                console.log("thp")
 
-            for (xn = 0; xn < results_['movies'].length; xn++) {
-                movie = await createmovie(results_['movies'][xn], movie_items_co);
+                if (filter_filter__==false) {
+                    open_fornew = true;
+                } else {
+                    filter_filter__ = false;
+                }
+                insearch_filter__ = false;
 
-                // console.log(xn, x, results_[1][xn], "ASDASDASD"); 
-                cont.appendChild(movie);
-                movie_items_co = movie_items_co + 1
+                insearchtagscont.children[insearchtagscont.children.length-1].style.backgroundColor = "#2a2a2a";
+                insearchtagscont.children[insearchtagscont.children.length-1].style.color = "#a2a2a2";
+                inp.value = "";
+                search_();
             }
-
-            for (xz = 0; xz < results_['features'].length; xz++) {
-                feature = await createfeature(results_['features'][xz], movie_items_co);
-
-                // console.log(xn, x, results_[1][xn], "ASDASDASD"); 
-                cont.appendChild(feature);
-                movie_items_co = movie_items_co + 1
             }
+                
 
-            for (xz = 0; xz < results_['lists'].length; xz++) {
-                list = await create_listitem(results_['lists'][xz], movie_items_co);
 
-                // console.log(xn, x, results_[1][xn], "ASDASDASD"); 
-                cont.appendChild(list);
-                movie_items_co = movie_items_co + 1
-            }
-
-        }
-
-        if (event.key === "Backspace") { 
+        if (event.key === "Backspace") {
             if (inp.value == '') {
-                tags_tofilter = tags_tofilter.slice(0, tags_tofilter.length-1);
-                console.log(tags_tofilter);
-                insearchtagscont.removeChild(insearchtagscont.children[insearchtagscont.children.length-1])
+                nob_popup.style.visibility = "hidden";
+                search_data["features"] = search_data["features"].slice(0, search_data["features"].length - 1);
+                insearchtagscont.removeChild(insearchtagscont.children[insearchtagscont.children.length - 1])
                 search.style.paddingLeft = `${(parseInt(window.getComputedStyle(insearchtagscont).width.slice(0, window.getComputedStyle(insearchtagscont).width.length - 2))) + 35}px`
             }
-            
+
         }
 
+
+        
+
+        console.log(search_data)
+
+
+
     });
+
+
+
+
+
+    async function condition_popsearch() {
+        condi_popup = document.getElementById("condition_info");
+        console.log(selected_condi, 'selec_condi');
+
+
+        let autocomplet_box = document.getElementById('autocomplet_box_c');
+        autocomplet_box.style.visibility = 'visible';
+
+        let box = document.getElementById('conditioninfo_search');
+        console.log(box.value, box, autocomplet_box);
+        let queries = [box.value];
+
+        let autocomplete_options = await calldb(queries, true, request_id);
+        autocomplet_box.innerHTML = '';
+        console.log(autocomplete_options);
+        for (let i = 0; i < autocomplete_options.length; i++) {
+
+            for (let n = 0; n < autocomplete_options[i].length; n++) {
+                console.log("s")
+                autocomplete_option = document.createElement('p');
+
+                autocomplete_option.innerHTML = autocomplete_options[i][n];
+                autocomplet_box.append(autocomplete_option);
+
+                if (i == 0) {
+                    autocomplete_option.id = `f${autocomplete_options[i][n]}`;
+                } else {
+                    autocomplete_option.id = `g${autocomplete_options[i][n]}`;
+                }
+
+                autocomplete_option.onclick = function (e) {
+                    autocomplet_box.style.visibility = 'hidden';
+                    console.log(selected_condi);
+                    innerconditag = document.createElement('p');
+                    innerconditag.innerHTML = e.target.innerHTML;
+                    innerconditag.setAttribute("class", "innerconditag");
+                    condi_tags.appendChild(innerconditag);
+                    condi_lst[selected_condi].push({ "tag_type": e.target.id.slice(0, 1), "content": e.target.innerHTML });
+                    console.log(condi_lst);
+                }
+
+            }
+
+        }
+
+
+
+    }
+
+
+    async function send_conditions() {
+
+        quer1 = `SELECT * FROM features WHERE name LIKE "%%" LIMIT 5;`;
+        quer2 = `SELECT * FROM movies WHERE name LIKE "%%"`
+
+        for (let i = 0; i < condi_lst.length; i++) {
+            console.log(condi_lst[i], condi_lst, i);
+            for (n = 0; n < condi_lst[i].length; n++) {
+                if (condi_lst[i][n]["tag_type"] == 'g') {
+                    snipet = ` AND Genre LIKE '%"${condi_lst[i][n]["content"]}"%'`;
+                } else {
+                    snipet = ` AND keywords LIKE '%"${condi_lst[i][n]["content"]}"%'`;
+                }
+                quer2 += snipet;
+            }
+        }
+
+        nobkeys = Object.keys(nobvalues);
+        for (i = 0; i < nobkeys.length; i++) {
+            snipet = ` AND ${nobkeys[i]} BETWEEN ${nobvalues[nobkeys[i]]["min value"]} AND ${nobvalues[nobkeys[i]]["max value"]}`;
+            quer2 += snipet;
+            if (i == nobkeys.length - 1) {
+                quer2 += ` ORDER BY imdb_votes DESC LIMIT 5`;
+            }
+        }
+        console.log(quer2);
+
+        queries = [quer1, quer2, inp.value];
+        response = await fetch('/general_search', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ queries: queries })
+        });
+        results__ = await response.json();
+        console.log(results__);
+
+        parse_searchresults(results__);
+
+    }
 
 
 
@@ -2232,58 +2732,34 @@
     last_quer = '';
     che = 0;
     che_ = 0;
+    let shown_movies = []
     /// Show either more movies or features when reaching bottom of page, infinite scroll 
     /// If user hasn't conducted any search, then scrolling down would load more features; elsewise, (if user have clicked enter and thus is on a results page) it'd load movies 
     window.addEventListener("scroll", async function () {
         let cont = document.getElementById("features_cont");
         let b = win.scrollHeight - win.clientHeight;
+        console.log(che)
         if ((win.scrollTop >= b) && che == 0) {
             console.log('SCROLLED DETECT')
 
-            console.log("HAPPE");
 
-            che = 1;
+            response = await fetch('/scroll', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ enter: true })
+                    });
 
-            if (enter) { /// Adds more movies
-                items_ = await calldb(filtered_query + ` LIMIT ${amount}, ${15};`);
-                movies = items_[0];
-                c = 0
-                console.log(movies, "movies");
-                for (i = 0; i < movies.length; i++) {
-                    movie = await createmovie(movies[i], movie_items_co);
-                    cont.appendChild(movie);
-                    console.log(movie in cont.children, i, "movie")
+            res = await response.json();
+            new_movies = res['movies'];
+            console.log(new_movies)
 
-                    movie_items_co = movie_items_co + 1;
-                    c = i;
-                }
-                amount = amount + 15;
-                console.log(c);
-                if (c == 14) {
-                    che = 0;
-                }
+             for (i = 0; i < new_movies.length; i++) { 
+                movie = await createmovie(new_movies[i], movie_items_co);
+                cont.appendChild(movie);
 
-
-
-            } else { /// Adds more features 
-                items_ = await calldb(`SELECT * FROM features ORDER BY movie_count DESC` + ` LIMIT ${amount}, ${15};`);
-                features = items_[0];
-                c = 0
-                console.log(features, "features");
-                for (i = 0; i < features.length; i++) {
-                    feature = await createfeature(features[i]);
-                    cont.appendChild(feature);
-                    console.log(feature in cont.children, i, "feature")
-
-                    movie_items_co = movie_items_co + 1;
-                    c = i;
-                }
-                amount = amount + 15;
-                console.log(c);
-                if (c == 14) {
-                    che = 0;
-                }
-            }
+             }
 
 
 
@@ -2328,10 +2804,10 @@
         box = document.getElementById("box");
         box.style.height = '0px';
         op_cont.innerHTML = '';
-        
+
         clicklst.push("window");
-        console.log(clicklst);
         if (clicklst.length < 2) {
+            condi_popup.style.visibility = 'hidden';
             if (fil.style.height < "110px") {
                 arrow_.style.left = "432px";
                 inp.style.backgroundColor = "#111";
@@ -2339,13 +2815,13 @@
                 inp.style.left = "7px";
                 inp.style.borderBottom = "0.1px solid #292929";
             }
-            
+
             // line.style.visibility = 'hidden';
             // inp.style.borderBottomWidth = "0.1px";
         }
         clicklst = []
 
-        
+
     }
 
     async function get_thumbnail(movie_id) {
@@ -2438,6 +2914,109 @@
     }
 
 
+    async function add_to_favorites(id) {
+        console.log(id);
+        response = await fetch('/add_cond_to_favorites', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ cond_id : id })
+        });
+
+        da = await response.json();
+
+        console.log(da);
+
+
+
+    }
+
+
+    insearch_conditionclusters = [0]
+    async function create_cond(cond_object) {
+        condition_element = document.createElement("div");
+        condition_element.setAttribute("class", "condition_item");
+
+
+        condition_item_attributes = document.createElement('div');
+        condition_item_attributes.setAttribute("class", "condition_item_attributes");
+
+
+        condition_item_add_to = document.createElement("p");
+        condition_item_add_to.innerHTML = "+";
+
+        condition_item_add_to.onclick = function(e) {add_to_favorites(e.target.offsetParent.id)};
+        
+
+
+        for (x=0; x<Object.keys(cond_object).length; x++) {
+
+            filter_name = Object.keys(cond_object)[x]
+
+            console.log("aaa", x);
+            attribute = document.createElement("p"); 
+            attribute.setAttribute("class", "condition_item_attribute"); 
+            // attribute.style.backgroundColor = "grey";
+            filter_name = Object.keys(cond_object)[x]
+            filtered = true;
+
+
+            if (Object.keys(nobvalues).includes(filter_name)) {
+                attribute.innerHTML = `${nobvalues[filter_name]["min value"]} < ${filter_name} > ${nobvalues[filter_name]["max value"]}`
+            } else {
+                if (cond_object[filter_name].length>0) {
+                    attribute.innerHTML = `${filter_name}: ${cond_object[filter_name]}`;
+                } else{
+                    filtered = false;
+                }
+            }
+            
+
+            // attribute_content = cond_object[feature_name];
+
+            if (filtered) {
+                condition_item_attributes.appendChild(attribute);
+            }
+        }
+
+
+        condition_element.appendChild(condition_item_add_to);
+        condition_element.appendChild(condition_item_attributes);
+
+
+        // condition_element.onclick = function(e) {
+        //     insearch_conditioncluster = document.createElement("p");
+        //     insearch_conditioncluster.id = `insearch_conditioncluseter ${insearch_conditionclusters.length}`
+        //     insearch_conditioncluster.setAttribute("class", "insearch_filter");
+        //     insearch_conditioncluster.innerHTML = `Condition ${insearch_conditionclusters.length}`
+        //     insearch_conditioncluster.onclick = function(e) {
+        //         console.log(insearch_conditionclusters, e.target.id.slice(0, 5));
+        //         console.log(insearch_conditionclusters[e.target.id.slice(-1)])
+        //     }
+
+
+        //     console.log(cond_object["query"], condition_element.children.length);
+            
+        //     inp.value = cond_object["query"];
+
+
+        //     insearch_conditionclusters.push(cond_object)
+        //     insearchfilters.appendChild(insearch_conditioncluster);
+
+        //     // for (i=0; i<e.target.children.length; i++) {
+        //     //     insearch_filter = document.createElement("p");
+        //     //     insearch_filter.innerHTML = e.target.children[i].innerHTML; 
+        //     //     insearch_filter.setAttribute("class", "insearch_filter");
+                
+        //     //     insearchfilters.appendChild(insearch_filter)
+        //     // }
+        // }
+
+        return condition_element;
+    }
+
+
 
 
     async function createmovie(z, id, size) {
@@ -2452,7 +3031,7 @@
         } else {
             movie.setAttribute('class', 'movie_big')
         }
-        movie.id = id;
+        movie.id = z['my_index'];
         let thumbnail = document.createElement('div');
         thumbnail.setAttribute("class", "thumbnail_cont");
         minitype = document.createElement('div');
@@ -2496,15 +3075,16 @@
         // movie.appendChild(minitype);
         minifeatures = document.createElement('div');
         minifeatures.setAttribute("class", "minifeatures");
-        for (let i = 0; i < 3; i++) {
-            minifeature = document.createElement("div");
-            minifeature.setAttribute("class", "minifeature");
-            console.log(z['keywords']);
-            minifeature.innerHTML = `<p class="minifeaturename">${JSON.parse(z['keywords'])[i]}</p>`
-            minifeatures.appendChild(minifeature);
-
-
-        }
+        if (z['keywords']) {
+            for (let i = 0; i < 3; i++) {
+                minifeature = document.createElement("div");
+                minifeature.setAttribute("class", "minifeature");
+                console.log(z['keywords']);
+                minifeature.innerHTML = `<p class="minifeaturename">${JSON.parse(z['keywords'])[i]}</p>`
+                minifeatures.appendChild(minifeature);
+            }
+        
+        
 
         more_features = document.createElement("div");
         more_features.setAttribute("class", "minifeature");
@@ -2522,7 +3102,7 @@
         minifeatures.appendChild(more_features);
         movie.appendChild(vcoun);
         movie.appendChild(minifeatures);
-
+    }
 
         movie.onmousemove = function (e) {
             preview1 = document.getElementById("preview1");
@@ -2574,6 +3154,82 @@
         return movie;
 
 
+    }
+
+    function map() {
+        max = data[0][0]["movie_count"];
+        cont.innerHTML = "";
+
+        for (i=0; i<data[0].length; i++) {
+            console.log(data[0][i]["name"]);
+            circleset = document.createElement("div"); 
+            circleset.setAttribute("class", "circleset");
+
+            circleset.innerHTML = data[0][i]["name"];
+            
+            
+            
+
+            p = data[0][i]["movie_count"] * 100 / max
+            circleset.style.scale = p * 2 / 100;
+
+
+
+            circleset.onclick = async function(e) {
+                    
+                circleset = e.originalTarget;
+
+                circleset.style.zindex = 3;
+
+                fname = e.originalTarget.innerHTML;
+                e.originalTarget.style.scale = 5;
+
+                response = await fetch('/send_feature_associates', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ feature_name: fname})
+                });
+
+                results__ = await response.json();
+                f_assos = results__;
+
+                setcontainer = document.createElement("div");
+                setcontainer.setAttribute("class", "setcontainer");
+                circleset.appendChild(setcontainer);
+
+
+                
+                for (i=0; i<f_assos.length; i++) {
+
+                    
+                    f_asso = document.createElement("p");
+                    f_asso.setAttribute("class", "f_asso");
+                    f_asso.innerHTML = f_assos[i]["name"];
+
+                    max_ = f_assos[0]["moviecount"]
+                    p_ = f_assos[i]["moviecount"] * 100 / max_
+                    // f_asso.style.scale = p_ * 1 / 100;
+
+                    setcontainer.appendChild(f_asso);
+                    
+                }
+            }
+
+            cont.appendChild(circleset)
+
+
+
+            
+        }
+        // for (i=0; i<data[0].length; i++) {
+        //     f = document.getElementById(`feature ${data[0][i]["name"]}`);
+            
+        //     p = data[0][i]["movie_count"] * 100 / max
+        //     f.style.scale = p * 2 / 100;
+            
+        // }
     }
 
 
@@ -2632,8 +3288,11 @@
         return new_element;
     }
 
+
+
     let features_ = [];
-    async function calldb(query = '', autocomplet = false, request_id='') {
+    async function calldb(query = '', autocomplet = false, request_id = '') {
+        win.scrollTop = "0spx";
         response = await fetch('/usey', {
             method: "POST",
             headers: {
@@ -2642,27 +3301,53 @@
             body: JSON.stringify({ autocomplet: autocomplet, b: query, request_id: request_id })
         });
         data = await response.json();
-        
+
         if (features_.length < 1) {
             features_ = data[0];
         }
 
         if (query.length < 1) {
+
+
+            condition_cont = document.getElementById("condition_cont");
+            
+            // Conditions
+            for (i = data[1].length; i > (data[1].length - 4); i--) {
+                try {
+                    condition_ = JSON.parse(data[1][i]["query"]); 
+
+
+
+                    condition_element = await create_cond(condition_)
+                    condition_element.id = data[1][i]["timestamp"];
+                    condition_cont.appendChild(condition_element);
+
+                } catch (e) {
+                    console.log(e);
+                    console.log(i);
+                }
+
+            }
+
+
+
+            // Create homepage; append default feature items 
             for (i = 0; i < data[0].length; i++) {
                 resy = await createfeature(data[0][i]);
                 cont.appendChild(resy);
+
             }
-            if (data[1]) {
-                console.log("USER USH");
+            if (data[2]) {
+                console.log(data);
                 signup_button = document.getElementById("signup_button");
                 signup_button.innerHTML = "Hello, user"
                 user_options_win = document.getElementById("user_options");
-                signup_button.onclick = function() {
+                signup_button.onclick = function () {
                     user_options_win.style.visibility = "visible";
                 }
-
-                
             }
+
+
             return data;
         } else {
             return data;
@@ -2671,9 +3356,9 @@
     }
 
 
-   
 
-    
+
+
 
 
     async function authen(username, password_ = '', enter = false) {
@@ -2730,8 +3415,10 @@
         console.log(await authen(username_box.value, password_box.value, true));
     }
 
-
+    
+    let login_ = false;
     async function tologin() {
+        login_ = true;
         Signup_header = document.getElementById("Signup_header");
         tologin_ = document.getElementById("tologin");
         signup_excute = document.getElementById("signup_excute");
@@ -2751,11 +3438,13 @@
         res = await login(username_box.value, password_box.value, true);
         console.log(res);
         if (res[0] == 'success') {
-            window.location.replace("/profile");
+            window.location.replace("/");
         }
     }
 
-     async function logout() {
+
+
+    async function logout() {
         console.log("LOGOUT");
         response = await fetch('/logout', {
             method: "POST",
@@ -2776,60 +3465,8 @@
 
 
     test();
-    console.log(resy_);
 
-
-    async function create_queryp() {
-        let condition = document.createElement('p');
-        condition.innerHTML = "condition 1";
-        condition.setAttribute("class", "condition");
-        condition.id = 0
-        if (condi_lst.length>0) {
-            condition.id = condi_lst.length-1
-        } 
-
-        condi_cont = document.getElementById('condi_cont');
-        add_condi = document.createElement('div');
-        add_condi.innerHTML = "+";
-        add_condi.id = "add_condition";
-        condi_cont.appendChild(add_condi);
-        condi_cont.appendChild(condition);
-        condi_lst[0] = resy_['conditions'][0];
-
-        
-        
-
-        condition.onclick = function(e) {
-            condi_popup = document.getElementById('condition_info');
-            // condi_popup.innerHTML = condi_lst[parseInt(condition.id)];
-            console.log(condi_lst[parseInt(condition.id)]);
-            
-            condi_tags = document.getElementById("condi_tags");
-            condi_tags.innerHTML = '';
-            innerconditag = document.createElement('p');
-            innerconditag.innerHTML = condi_lst[parseInt(condition.id)];
-            innerconditag.setAttribute("class", "innerconditag");
-            condi_tags.appendChild(innerconditag);
-
-            condi_popup.style.visibility = `visible`;
-            condi_popup.style.top = `${e.clientY}px`;
-            condi_popup.style.left = `${e.clientX}px`;
-            
-            
-        }
-
-
-
-        for (let i = 0; i<resy_['movies'].length; i++) {
-            console.log(i);
-            movie_item = await createmovie(resy_['movies'][i]);
-            console.log("await");
-            cont.append(movie_item);
-        }
-    }
-
-    create_queryp();
-    
+    calldb();
 
 
 
