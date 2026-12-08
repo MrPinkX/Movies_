@@ -27,7 +27,7 @@
 
         <p id="tologin" onclick="tologin()">Log in</p>
 
-    </div>
+    </div> 
 
 
     <div id="logo_search_container">
@@ -87,6 +87,11 @@
     </div>
 
 
+    <div id="load_more_button" onclick="load_more(search)">
+        Load more
+    </div>
+
+
 
 
 </body>
@@ -95,6 +100,23 @@
 
 
 <style>
+
+
+   #load_more_button {
+        color: white;
+        background-color: #0b0b0b;
+        /* width: 150px; */
+        /* height: 150px; */
+        border-radius: 1px;
+        position: relative;
+        width: fit-content;
+        height: fit-content;
+        padding: 11px;
+        font-size: 18px;
+        left: 50%;
+    }
+
+
 
 
 
@@ -478,7 +500,7 @@
         position: relative;
         transition: top 0.5s;
         top: 0px;
-        height: 30px;
+        height: fit-content;
     }
 
     body {
@@ -1416,11 +1438,11 @@
     }
 
 
-    .condition {
+    .condition_item {
         color: #999;
         font-family: roboto;
         background-color: #171717;
-        height: fit-content;
+        height: 249px;
         width: fit-content;
         padding: 10px;
         border-radius: 5px;
@@ -1432,6 +1454,7 @@
         /* border-style: ; */
         border-color: #333;
         margin: 0px;
+        margin-left: 10px;
     }
 
 
@@ -1592,10 +1615,10 @@
     } 
 
     .insearch_filter {
-        background-color: #ffffff;
+        background-color: rgb(42, 42, 42);
         width: fit-content;
         height: fit-content;
-        color: #373737;
+        color: rgb(162, 162, 162);
         border-radius: 5px;
         position: relative;
         top: -21px;
@@ -1604,6 +1627,26 @@
         font-family: roboto;
         margin-right: 3px;
     } 
+
+   .condition_item_attribute {
+        background-color: rgb(42, 42, 42);
+        width: fit-content;
+        height: fit-content;
+        color: rgb(162, 162, 162);
+        border-radius: 5px;
+        position: relative;
+        top: -21px;
+        text-align: center;
+        padding: 9px;
+        font-family: roboto;
+        margin: 0px;
+        margin-top: 7px;
+    }
+
+    .condition_item_attributes {
+        position: relative;
+        top: 45px;
+    }
 
     #condition_cont {
         display: flex;
@@ -1614,19 +1657,10 @@
     }
     
 
-    
 
 
     
 
-    
-
-    
-
-    
-
-
-    
 
     
 </style>
@@ -2187,7 +2221,7 @@
                 vots_cont.appendChild(vots)
                 option_item.appendChild(vots_cont);
 
-                if (type=="genre") { // Create insearch_filter option
+                if (type=="genre") { // Create genre option
                             coun = coun + 1
                             option_item = document.createElement("a");
                             option_item.setAttribute("class", "option");
@@ -2202,6 +2236,27 @@
                             option_item.href = `/g/${content}`;
                         }
 
+                if (type=="actor") { // Create actor option
+                            coun = coun + 1
+                            option_item = document.createElement("a");
+                            thumb = `/actor/${content['profile_path']}`;
+                            t.innerHTML = `<img class="s_thumbnail", src=${thumb}>`
+                            option_item.appendChild(t);
+                            option_item.setAttribute("class", "option");
+                            s_type = document.createElement("p");
+                            s_type.innerHTML = "Actor";
+                            s_type.setAttribute("class", "s_type_g");
+                            n = document.createElement('p');
+                            n.setAttribute("class", "option_n");
+                            n.innerHTML = content['name'];
+                            option_item.appendChild(n);
+                            option_item.appendChild(s_type);
+                            option_item.href = `/actor/${content['id']}`;
+                            
+
+
+                        }
+
                 return option_item;
             }
 
@@ -2209,7 +2264,7 @@
 
 
 
-                if ((results__['movies'].length > 0) || (results__["features"].length > 0)) {
+                if ((results__['movies'].length > 0) || (results__["features"].length > 0) || (results__["actors"].length > 0)) {
                     inp.style.borderBottom = "none";
                     // Add manual filtering options 
                     for (let x = 0; x < insearchfilters.length; x++) { 
@@ -2271,10 +2326,18 @@
                                     }["genre", "feature"]
                         } 
 
-
                         // Add genre options
                         for (let x = 0; x < results__["genres_"].length; x++) { 
                             option = await create_autocompleteoption("genre", results__["genres_"][x]);
+                            if (suggestion_lst.includes(option.href) == false) {
+                                        op_cont.appendChild(option);
+                                        suggestion_lst.push(option.href);
+                                    }["genre", "feature"]
+                        } 
+
+                        // Add actor options
+                        for (let x = 0; x < results__["actors"].length; x++) { 
+                            option = await create_autocompleteoption("actor", results__["actors"][x]);
                             if (suggestion_lst.includes(option.href) == false) {
                                         op_cont.appendChild(option);
                                         suggestion_lst.push(option.href);
@@ -2429,8 +2492,6 @@
             if ((insearchtagscont.children.length<1) | (open_fornew)) {
                 insearchtagscont.appendChild(insearch_filter);
                 open_fornew = false;
-
-
                 
                 
             } else {
@@ -2438,8 +2499,6 @@
                 insearchtagscont.appendChild(insearch_filter);
 
             }
-
-            
 
             search.style.paddingLeft = `${(parseInt(window.getComputedStyle(insearchtagscont).width.slice(0, window.getComputedStyle(insearchtagscont).width.length - 2))) + 35}px`
 
@@ -2453,7 +2512,7 @@
 
 
    
-
+    search = false;
     inp.addEventListener("keydown", async function (event) {
 
         insearchtagscont = document.getElementById("insearchfilters");
@@ -2527,6 +2586,7 @@
         /// Show actual search results after pressing enter
         if ((event.key === "Enter")) {
             event.preventDefault();
+            search = true;
             if ((insearch_filter__==false)) {
                 enter = true;
                 cont.innerHTML = '';
@@ -2689,12 +2749,43 @@
 
     }
 
+    
+    async function load_more(search_) {
+        console.log("load_more!", search_)
+            response = await fetch('/load_more', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ enter: search_ })
+        });
+
+        console.log("asdasd")
+
+        res = await response.json();
+
+        if (res['movies']) {
+            new_movies = res['features']
+            for (i = 0; i < new_movies.length; i++) { 
+                movie = await createmovie(new_movies[i], movie_items_co);
+                cont.appendChild(movie);
+            }
+        } else {
+            new_features = res['features']
+            for (i = 0; i < new_features.length; i++) { 
+                feature = await createfeature(new_features[i], movie_items_co);
+                cont.appendChild(feature);
+            }
+        }
+
+        new_movies = res['movies'];
+
+        
+    }
 
 
-    amount = 15;
-    last_quer = '';
-    che = 0;
-    che_ = 0;
+
+   
     let shown_movies = []
     /// Show either more movies or features when reaching bottom of page, infinite scroll 
     /// If user hasn't conducted any search, then scrolling down would load more features; elsewise, (if user have clicked enter and thus is on a results page) it'd load movies 
@@ -2706,23 +2797,10 @@
             console.log('SCROLLED DETECT')
 
 
-            response = await fetch('/scroll', {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ enter: true })
-                    });
+            await load_more(search);
 
-            res = await response.json();
-            new_movies = res['movies'];
-            console.log(new_movies)
 
-             for (i = 0; i < new_movies.length; i++) { 
-                movie = await createmovie(new_movies[i], movie_items_co);
-                cont.appendChild(movie);
-
-             }
+            
 
 
 
@@ -2730,7 +2808,9 @@
         }
 
 
-    })
+    }) 
+
+
 
 
     const preview = create_element("preview", "preview1");
@@ -2877,10 +2957,39 @@
     }
 
 
+    async function add_to_favorites(id) {
+        console.log(id);
+        response = await fetch('/add_cond_to_favorites', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ cond_id : id })
+        });
+
+        da = await response.json();
+
+        console.log(da);
+
+
+
+    }
+
+
     insearch_conditionclusters = [0]
     async function create_cond(cond_object) {
         condition_element = document.createElement("div");
-        condition_element.setAttribute("class", "condition");
+        condition_element.setAttribute("class", "condition_item");
+
+
+        condition_item_attributes = document.createElement('div');
+        condition_item_attributes.setAttribute("class", "condition_item_attributes");
+
+
+        condition_item_add_to = document.createElement("p");
+        condition_item_add_to.innerHTML = "+";
+
+        condition_item_add_to.onclick = function(e) {add_to_favorites(e.target.offsetParent.id)};
         
 
 
@@ -2890,8 +2999,8 @@
 
             console.log("aaa", x);
             attribute = document.createElement("p"); 
-            attribute.setAttribute("class", "insearch_filter"); 
-            attribute.style.backgroundColor = "grey";
+            attribute.setAttribute("class", "condition_item_attribute"); 
+            // attribute.style.backgroundColor = "grey";
             filter_name = Object.keys(cond_object)[x]
             filtered = true;
 
@@ -2910,38 +3019,42 @@
             // attribute_content = cond_object[feature_name];
 
             if (filtered) {
-                condition_element.appendChild(attribute);
+                condition_item_attributes.appendChild(attribute);
             }
         }
 
 
-        condition_element.onclick = function(e) {
-            insearch_conditioncluster = document.createElement("p");
-            insearch_conditioncluster.id = `insearch_conditioncluseter ${insearch_conditionclusters.length}`
-            insearch_conditioncluster.setAttribute("class", "insearch_filter");
-            insearch_conditioncluster.innerHTML = `Condition ${insearch_conditionclusters.length}`
-            insearch_conditioncluster.onclick = function(e) {
-                console.log(insearch_conditionclusters, e.target.id.slice(0, 5));
-                console.log(insearch_conditionclusters[e.target.id.slice(-1)])
-            }
+        condition_element.appendChild(condition_item_add_to);
+        condition_element.appendChild(condition_item_attributes);
 
 
-            console.log(cond_object["query"], condition_element.children.length);
+        // condition_element.onclick = function(e) {
+        //     insearch_conditioncluster = document.createElement("p");
+        //     insearch_conditioncluster.id = `insearch_conditioncluseter ${insearch_conditionclusters.length}`
+        //     insearch_conditioncluster.setAttribute("class", "insearch_filter");
+        //     insearch_conditioncluster.innerHTML = `Condition ${insearch_conditionclusters.length}`
+        //     insearch_conditioncluster.onclick = function(e) {
+        //         console.log(insearch_conditionclusters, e.target.id.slice(0, 5));
+        //         console.log(insearch_conditionclusters[e.target.id.slice(-1)])
+        //     }
+
+
+        //     console.log(cond_object["query"], condition_element.children.length);
             
-            inp.value = cond_object["query"];
+        //     inp.value = cond_object["query"];
 
 
-            insearch_conditionclusters.push(cond_object)
-            insearchfilters.appendChild(insearch_conditioncluster);
+        //     insearch_conditionclusters.push(cond_object)
+        //     insearchfilters.appendChild(insearch_conditioncluster);
 
-            // for (i=0; i<e.target.children.length; i++) {
-            //     insearch_filter = document.createElement("p");
-            //     insearch_filter.innerHTML = e.target.children[i].innerHTML; 
-            //     insearch_filter.setAttribute("class", "insearch_filter");
+        //     // for (i=0; i<e.target.children.length; i++) {
+        //     //     insearch_filter = document.createElement("p");
+        //     //     insearch_filter.innerHTML = e.target.children[i].innerHTML; 
+        //     //     insearch_filter.setAttribute("class", "insearch_filter");
                 
-            //     insearchfilters.appendChild(insearch_filter)
-            // }
-        }
+        //     //     insearchfilters.appendChild(insearch_filter)
+        //     // }
+        // }
 
         return condition_element;
     }
@@ -3247,7 +3360,9 @@
                     condition_ = JSON.parse(data[1][i]["query"]); 
 
 
+
                     condition_element = await create_cond(condition_)
+                    condition_element.id = data[1][i]["timestamp"];
                     condition_cont.appendChild(condition_element);
 
                 } catch (e) {
