@@ -2749,6 +2749,11 @@
 
     }
 
+    amount = 15;
+    last_quer = '';
+    che = 0;
+    che_ = 0;
+
     
     async function load_more(search_) {
         console.log("load_more!", search_)
@@ -2765,7 +2770,7 @@
         res = await response.json();
 
         if (res['movies']) {
-            new_movies = res['features']
+            new_movies = res['movies']
             for (i = 0; i < new_movies.length; i++) { 
                 movie = await createmovie(new_movies[i], movie_items_co);
                 cont.appendChild(movie);
