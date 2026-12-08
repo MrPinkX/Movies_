@@ -864,17 +864,16 @@ app.post(`/add_cond_to_favorites`, jsonParser, async (req, res) => {
 
 
 
-app.post(`/scroll`, jsonParser, async (req, res) => {
-  console.log(filtering_data)
+app.post(`/load_more`, jsonParser, async (req, res) => {
+    console.log("ssssend more");
+    const db2 = await open({
+        filename: 'farter_2.db',
+        driver: sqlite3.Database
+      }) 
     if (req.body["enter"]) {
       amount = amount + 5;
       console.log("sending more");
       
-      const db2 = await open({
-        filename: 'farter_2.db',
-        driver: sqlite3.Database
-      }) 
-
 
       movies_query = filtering_data_to_query(filtering_data);
       movies_query = movies_query + ` LIMIT ${amount}, ${5}`
@@ -883,8 +882,17 @@ app.post(`/scroll`, jsonParser, async (req, res) => {
       console.log(movies_query);
 
       res.send({movies: movies})
+    } else {
+      amount = amount + 5;
+      console.log("sending more");
+      
 
+      features_query = `SELECT * FROM features LIMIT ${amount}, ${5}`
+      features_ = await db2.all(features_query);
 
+      console.log(features_query);
+
+      res.send({features: features_})
     }
 
 
